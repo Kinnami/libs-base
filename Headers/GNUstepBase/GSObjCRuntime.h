@@ -77,9 +77,7 @@ GS_EXPORT id objc_initWeak(id *addr, id obj);
 GS_EXPORT id objc_loadWeakRetained(id *addr);
 GS_EXPORT void objc_moveWeak(id *dest, id *src);
 
-/* CJEC, 21-Nov-26: gcc/GNU runtime: Objective-C++ compiler does not allow redefinition of uintptr_t
-*/
-#if !defined(__APPLE__) && defined (__GNUSTEP_RUNTIME__)
+#if !defined(__APPLE__)
 
 GS_EXPORT id objc_loadWeak(id *object);
 GS_EXPORT id objc_storeWeak(id *addr, id obj);
@@ -89,8 +87,10 @@ GS_EXPORT id objc_storeWeak(id *addr, id obj);
  * NB The atomic forms are (non-atomic-form | 0x300), so 0x300 can be used
  * as a marker for the atomic version.
  */
+/* CJEC, 21-Nov-26: gcc/GNU runtime: Objective-C++ compiler does not allow redefinition of uintptr_t
+*/
+#if !defined (__cplusplus)
 typedef enum uintptr_t {
-
   /** Simple pointer assignment creating an unsafe unretained reference.
    */
   OBJC_ASSOCIATION_ASSIGN = 0,
@@ -119,6 +119,7 @@ GS_EXPORT void objc_removeAssociatedObjects(id object);
 GS_EXPORT void objc_setAssociatedObject(id object, const void *key,
   id value, objc_AssociationPolicy policy);
 
+#endif	/* !defined (__cplusplus) */
 #endif
 #endif
 

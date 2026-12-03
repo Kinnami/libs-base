@@ -961,6 +961,9 @@ _gnu_noobjc_free_vars(void)
       if (_gnu_noobjc_argv == 0 || _gnu_noobjc_env == 0)
 	{
           fprintf(stderr, _GNU_MISSING_MAIN_FUNCTION_CALL);
+	  /* CJEC, 2-Dec-26: Force a break point to debug this
+	  */
+	  raise (SIGTRAP);
           exit(1);
 	}
       _gnu_process_args(_gnu_noobjc_argc, _gnu_noobjc_argv, _gnu_noobjc_env);
@@ -1048,6 +1051,9 @@ int main(int argc, char *argv[], char *env[])
   if (!(_gnu_processName && _gnu_arguments && _gnu_environment))
     {
       fprintf(stderr, _GNU_MISSING_MAIN_FUNCTION_CALL);
+      /* CJEC, 2-Dec-26: Force a break point to debug this
+      */
+      raise (SIGTRAP);
       exit(1);
     }
 
